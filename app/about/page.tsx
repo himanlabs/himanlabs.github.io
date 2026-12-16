@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Background, Graph, H, Paras, Projects, Section, Stack } from "@/components/sections";
-import { profile } from "@/lib/data";
+import { basePath, profile, siteUrl } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "About",
   description: `Background, engineering experience, education, and certifications of ${profile.name}.`,
-  alternates: { canonical: "/about" },
+  alternates: { canonical: `${siteUrl}/about` },
   openGraph: {
     title: `About | ${profile.name}`,
     description: `Background, engineering experience, education, and certifications of ${profile.name}.`,
-    url: "/about",
+    url: `${siteUrl}/about`,
   },
 };
 
@@ -31,7 +31,7 @@ export default function Page() {
         </div>
         <div className="mx-auto w-full max-w-[240px] overflow-hidden rounded-3xl border shadow-sm sm:max-w-none">
           <Image
-            src="/joshim.jpeg"
+            src={`${basePath}/joshim.jpeg`}
             alt={profile.name}
             width={440}
             height={550}

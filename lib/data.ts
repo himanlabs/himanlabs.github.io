@@ -15,9 +15,13 @@ export interface ExperienceItem {
   highlights?: string[];
 }
 
+export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://himanlabs.dev");
+  (process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : `https://himanlabs.github.io${basePath}`);
 
 export const profile = {
   name: "Himanshu Joshi",

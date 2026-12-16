@@ -3,7 +3,7 @@ import { Geist } from "next/font/google";
 import "./globals.css";
 import { SiteHeader, SiteFooter } from "@/components/site-chrome";
 import { ThemeProvider } from "@/components/theme";
-import { profile, siteUrl } from "@/lib/data";
+import { basePath, profile, siteUrl } from "@/lib/data";
 
 const font = Geist({ subsets: ["latin"], variable: "--font-geist" });
 
@@ -27,22 +27,22 @@ export const metadata: Metadata = {
   authors: [{ name: profile.name, url: profile.github }],
   creator: profile.name,
   alternates: {
-    canonical: "/",
+    canonical: siteUrl,
   },
   icons: {
-    icon: "/joshim.jpeg",
-    apple: "/joshim.jpeg",
+    icon: `${basePath}/joshim.jpeg`,
+    apple: `${basePath}/joshim.jpeg`,
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "/",
+    url: siteUrl,
     siteName: profile.name,
     title: `${profile.name} — ${profile.title}`,
     description: profile.tagline,
     images: [
       {
-        url: "/joshim.jpeg",
+        url: `${siteUrl}/joshim.jpeg`,
         width: 900,
         height: 1125,
         alt: profile.name,
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${profile.name} — ${profile.title}`,
     description: profile.tagline,
-    images: ["/joshim.jpeg"],
+    images: [`${siteUrl}/joshim.jpeg`],
   },
   robots: {
     index: true,

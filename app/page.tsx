@@ -1,14 +1,14 @@
 import Image from "next/image";
 import { CopyEmailButton } from "@/components/interactive";
 import { Projects, Stack, About, Experience, Graph } from "@/components/sections";
-import { profile } from "@/lib/data";
+import { basePath, profile } from "@/lib/data";
 
 export default function Home() {
   return (
     <>
       <section className="px-1 pt-6 sm:px-2 sm:pt-10">
         <Image
-          src="/joshim.jpeg"
+          src={`${basePath}/joshim.jpeg`}
           alt={profile.name}
           width={96}
           height={96}

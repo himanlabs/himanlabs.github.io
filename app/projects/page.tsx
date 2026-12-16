@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { Projects } from "@/components/sections";
-import { profile } from "@/lib/data";
+import { profile, siteUrl } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Projects",
   description: `Featured open-source and full-stack projects by ${profile.name}, including Stenix, AstroWebApp, EmailMarketing, and FinTrack.`,
-  alternates: { canonical: "/projects" },
+  alternates: { canonical: `${siteUrl}/projects` },
   openGraph: {
     title: `Projects | ${profile.name}`,
     description: `Featured open-source and full-stack projects by ${profile.name}, including Stenix, AstroWebApp, EmailMarketing, and FinTrack.`,
-    url: "/projects",
+    url: `${siteUrl}/projects`,
   },
 };
 
