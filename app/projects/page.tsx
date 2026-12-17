@@ -4,11 +4,11 @@ import { profile, siteUrl } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: `Featured open-source and full-stack projects by ${profile.name}, including Stenix, AstroWebApp, EmailMarketing, and FinTrack.`,
+  description: `Featured open-source and full-stack projects by ${profile.name}, including Stenix, AstroGenius, EmailMarketing, and FinTrack.`,
   alternates: { canonical: `${siteUrl}/projects` },
   openGraph: {
     title: `Projects | ${profile.name}`,
-    description: `Featured open-source and full-stack projects by ${profile.name}, including Stenix, AstroWebApp, EmailMarketing, and FinTrack.`,
+    description: `Featured open-source and full-stack projects by ${profile.name}, including Stenix, AstroGenius, EmailMarketing, and FinTrack.`,
     url: `${siteUrl}/projects`,
   },
 };

@@ -15,6 +15,7 @@ import {
   Copy,
   Cpu,
   Database,
+  Github,
   Home,
   Mail,
   ShieldCheck,
@@ -103,7 +104,7 @@ export function CopyEmailButton({ email }: { email: string }) {
   );
 }
 
-const vis = [
+const defaultVis = [
   {
     cls: "bg-neutral-950 text-white dark:bg-neutral-900",
     icons: [ShieldCheck, Zap],
@@ -121,6 +122,13 @@ const vis = [
     icons: [Wallet],
   },
 ];
+
+const projectVis: Record<string, (typeof defaultVis)[number]> = {
+  Stenix: defaultVis[0],
+  AstroGenius: defaultVis[1],
+  EmailMarketing: defaultVis[2],
+  FinTrack: defaultVis[3],
+};
 
 const filters = ["All", "Go", "AI", "TypeScript", "Backend"] as const;
 
@@ -161,14 +169,18 @@ export function InteractiveProjects({
       )}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
         {visible.map((p, i) => {
-          const v = vis[i % vis.length];
+          const v = projectVis[p.title] ?? defaultVis[i % defaultVis.length];
+          const primaryHref = p.liveUrl ?? p.href;
           return (
-            <article key={p.title}>
+            <article
+              key={p.title}
+              className="group flex h-full flex-col rounded-2xl border p-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/25 hover:bg-muted/30 hover:shadow-sm"
+            >
               <a
-                href={p.href}
+                href={primaryHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block h-full rounded-2xl border p-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/25 hover:bg-muted/30 hover:shadow-sm"
+                className="flex flex-1 flex-col"
               >
                 <div
                   className={`flex aspect-[1.6] items-center justify-center gap-5 rounded-xl border transition-transform duration-200 group-hover:scale-[0.99] sm:aspect-[1.5] ${v.cls}`}
@@ -187,7 +199,7 @@ export function InteractiveProjects({
                 <p className="mt-1.5 px-1 text-sm font-medium leading-relaxed text-muted-foreground sm:px-2">
                   {p.desc}
                 </p>
-                <div className="mt-3.5 flex flex-wrap gap-1.5 px-1 pb-1 sm:px-2">
+                <div className="mt-auto flex flex-wrap gap-1.5 px-1 pt-3.5 sm:px-2">
                   {p.tech.map((t) => (
                     <Badge key={t} className="font-semibold">
                       {t}
@@ -195,6 +207,30 @@ export function InteractiveProjects({
                   ))}
                 </div>
               </a>
+              <div className="mt-3 flex items-center gap-2 border-t border-border/60 px-1 pt-3 pb-0.5 sm:px-2">
+                <a
+                  href={p.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${p.title} GitHub repository`}
+                  className="inline-flex h-7 items-center gap-1.5 rounded-full border bg-background px-2.5 text-[11px] font-semibold text-foreground/85 transition-colors hover:bg-muted hover:text-foreground"
+                >
+                  <Github size={12} />
+                  GitHub
+                </a>
+                {p.liveUrl && (
+                  <a
+                    href={p.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${p.title} live site`}
+                    className="inline-flex h-7 items-center gap-1 rounded-full bg-primary px-2.5 text-[11px] font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+                  >
+                    Live
+                    <ArrowUpRight size={12} />
+                  </a>
+                )}
+              </div>
             </article>
           );
         })}

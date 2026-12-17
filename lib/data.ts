@@ -2,6 +2,7 @@ export interface Project {
   title: string;
   desc: string;
   href: string;
+  liveUrl?: string;
   tech: string[];
   categories: string[];
 }
@@ -73,17 +74,12 @@ export const profile = {
 };
 
 export const projects: Project[] = [
+ 
   {
-    title: "Stenix",
-    desc: "Open-source Go LLM proxy (<1 ms) with KV-cache-safe JSON/HTML pruning, prompt-injection scanning, and a Next.js control plane.",
-    href: "https://github.com/himanlabs/stenix",
-    tech: ["Go", "Next.js", "SQLite"],
-    categories: ["Go", "AI"],
-  },
-  {
-    title: "AstroWebApp",
-    desc: "AI-powered astrology SaaS generating personalized horoscopes, zodiac name suggestions, and birth-data reports.",
-    href: "https://github.com/himanlabs/AstroWebApp",
+    title: "AstroGenius",
+    desc: "AI-powered astrology and birth-chart platform generating personalized horoscopes, planetary insights, and cosmic reports.",
+    href: "https://github.com/himanlabs/AstroGenius",
+    liveUrl: "https://astro-gen.vercel.app/",
     tech: ["TypeScript", "Next.js", "AI"],
     categories: ["TypeScript", "AI"],
   },
@@ -100,6 +96,13 @@ export const projects: Project[] = [
     href: "https://github.com/himanlabs/FinTrack",
     tech: ["Spring Boot", "React", "MySQL", "Docker"],
     categories: ["Backend", "Java"],
+  },
+   {
+    title: "Stenix",
+    desc: "Open-source Go LLM proxy (<1 ms) with KV-cache-safe JSON/HTML pruning, prompt-injection scanning, and a Next.js control plane.",
+    href: "https://github.com/himanlabs/stenix",
+    tech: ["Go", "Next.js", "SQLite"],
+    categories: ["Go", "AI"],
   },
 ];
 
@@ -123,7 +126,7 @@ export const stackDetails: Record<StackItem, string> = {
   PostgreSQL: "Designed schemas and optimized queries for Go microservices, multi-tenant B2B SaaS platforms, and Prisma ORM backends.",
   Kubernetes: "Deployed and maintained production Go and Python microservices with CI/CD pipelines and service reliability practices.",
   Docker: "Containerized backend microservices, Spring Boot + MySQL applications (FinTrack), and multi-service dev environments.",
-  TypeScript: "Built end-to-end Next.js B2B SaaS frontends, typed REST APIs, and full-stack AI apps like AstroWebApp.",
+  TypeScript: "Built end-to-end Next.js B2B SaaS frontends, typed REST APIs, and full-stack AI apps like AstroGenius.",
   "Next.js": "Shipped full-stack SaaS products, micro-SaaS MVPs with Prisma/Supabase, and the Stenix control plane dashboard.",
 };
 
