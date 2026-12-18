@@ -3,8 +3,14 @@ export interface Project {
   desc: string;
   href: string;
   liveUrl?: string;
+  meta: string;
   tech: string[];
   categories: string[];
+}
+
+export interface FounderFocusItem {
+  title: string;
+  desc: string;
 }
 
 export interface ExperienceItem {
@@ -26,10 +32,10 @@ export const siteUrl =
 
 export const profile = {
   name: "Himanshu Joshi",
-  title: "Backend & AI Software Engineer",
-  location: "Udaipur, Rajasthan, India",
+  title: "Backend & AI Systems Engineer",
   tagline:
-    "Backend & AI Software Engineer building Go & Python microservices, event-driven Kafka architectures on Kubernetes, and production AI agents.",
+    "I design and ship Go & Python microservices, event-driven Kafka systems on Kubernetes, and production AI agents built to survive real traffic.",
+  resume: "/HimanshuJoshi_2027.pdf",
   keywords: [
     "Himanshu Joshi",
     "himanlabs",
@@ -50,9 +56,9 @@ export const profile = {
   githubHandle: "himanlabs",
   linkedin: "https://www.linkedin.com/in/himanshujoshi011",
   bio: [
-    "I'm a Software Engineer with 3+ years of experience building scalable Go and Python microservices, distributed backend architectures, and AI-powered products.",
-    "I started out shipping full-stack B2B SaaS and micro-SaaS products end-to-end with Next.js, TypeScript, Node.js, PostgreSQL, and Prisma before going deeper into backend systems, gRPC, Kafka, and Kubernetes.",
-    "Recently I've focused on production AI agents and infrastructure—building LangGraph and DSPy workflows, Model Context Protocol (MCP) tools with schema validation and human-in-the-loop safety guards, and open-source developer tools like Stenix.",
+    "I'm a Software Engineer with 3+ years of experience owning backend systems end-to-end—from architecture and database schemas to Kubernetes deployment and production AI workflows.",
+    "I started by shipping full-stack B2B SaaS and micro-SaaS products with Next.js, TypeScript, Node.js, PostgreSQL, and Prisma before going deeper into distributed systems, Go, gRPC, Kafka, and Kubernetes.",
+    "Most recently I've focused on reliable AI infrastructure: LangGraph and DSPy agents, Model Context Protocol (MCP) tools with strict schema validation and human-in-the-loop guards, and open-source tooling like Stenix.",
   ],
   story: [
     "I completed my B.Tech in Computer Science & Engineering at Rajasthan Technical University (2020–2024, 8.5/10 CGPA) and got an early start in open source as a Cloud Native Computing Foundation (CNCF) Mentee in the Zero to Merge Incubator.",
@@ -73,36 +79,50 @@ export const profile = {
   ],
 };
 
-export const projects: Project[] = [
- 
+export const founderFocus: FounderFocusItem[] = [
   {
-    title: "AstroGenius",
-    desc: "AI-powered astrology and birth-chart platform generating personalized horoscopes, planetary insights, and cosmic reports.",
-    href: "https://github.com/himanlabs/AstroGenius",
-    liveUrl: "https://astro-gen.vercel.app/",
-    tech: ["TypeScript", "Next.js", "AI"],
-    categories: ["TypeScript", "AI"],
+    title: "Bottlenecks to measurable speed",
+    desc: "Finding slow paths with Go concurrency, Kafka queues, and disciplined CI/CD instead of throwing larger instances at the problem.",
+  },
+  {
+    title: "Guardrailed AI in production",
+    desc: "LangGraph and MCP tooling with schema validation, fallback paths, and human-in-the-loop checks rather than brittle prompt demos.",
+  },
+];
+
+export const projects: Project[] = [
+  {
+    title: "Stenix",
+    desc: "Open-source Go LLM proxy (<1 ms) with KV-cache-safe JSON/HTML pruning, prompt-injection scanning, and a Next.js control plane.",
+    href: "https://github.com/himanlabs/stenix",
+    meta: "Open source · <1 ms",
+    tech: ["Go", "Next.js", "SQLite"],
+    categories: ["Go", "AI"],
   },
   {
     title: "EmailMarketing",
     desc: "Concurrent email queuing, delivery, and real-time open-rate tracking service built with BullMQ, Redis, and MongoDB.",
     href: "https://github.com/himanlabs/EmailMarketing",
+    meta: "Async queue service",
     tech: ["Node.js", "BullMQ", "Redis", "MongoDB"],
     categories: ["Backend", "Node.js"],
+  },
+  {
+    title: "AstroGenius",
+    desc: "Astrology and birth-chart web app generating personalized horoscopes, planetary breakdowns, and cosmic reports.",
+    href: "https://github.com/himanlabs/AstroGenius",
+    liveUrl: "https://astro-gen.vercel.app/",
+    meta: "Full-stack web app",
+    tech: ["TypeScript", "Next.js", "AI"],
+    categories: ["TypeScript", "AI"],
   },
   {
     title: "FinTrack",
     desc: "Containerized full-stack personal finance tracker with Spring Boot, JWT auth, React, and MySQL.",
     href: "https://github.com/himanlabs/FinTrack",
+    meta: "Containerized full-stack",
     tech: ["Spring Boot", "React", "MySQL", "Docker"],
     categories: ["Backend", "Java"],
-  },
-   {
-    title: "Stenix",
-    desc: "Open-source Go LLM proxy (<1 ms) with KV-cache-safe JSON/HTML pruning, prompt-injection scanning, and a Next.js control plane.",
-    href: "https://github.com/himanlabs/stenix",
-    tech: ["Go", "Next.js", "SQLite"],
-    categories: ["Go", "AI"],
   },
 ];
 

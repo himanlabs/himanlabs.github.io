@@ -1,52 +1,56 @@
 import Image from "next/image";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { CopyEmailButton } from "@/components/interactive";
-import { Projects, Stack, About, Experience, Graph } from "@/components/sections";
+import { Projects, Stack, About, Experience, FounderFocus } from "@/components/sections";
 import { basePath, profile } from "@/lib/data";
 
 export default function Home() {
   return (
     <>
-      <section className="px-1 pt-6 sm:px-2 sm:pt-10">
+      <section className="px-1 pt-8 sm:px-2 sm:pt-12">
         <Image
           src={`${basePath}/joshim.jpeg`}
           alt={profile.name}
-          width={96}
-          height={96}
+          width={88}
+          height={88}
           priority
-          className="size-20 rounded-full border object-cover object-[50%_18%] shadow-sm sm:size-22"
+          className="size-20 rounded-xl border border-orange-500/35 object-cover object-[50%_18%] p-0.5 bg-surface shadow-sm"
         />
-        <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:mt-6">
+        <p className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
+          <span className="size-1.5 rounded-full bg-orange-600 dark:bg-orange-500" aria-hidden="true" />
           {profile.title}
         </p>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-4xl">
-          Hi, I&apos;m {profile.name}
+        <h1 className="mt-2 text-3xl font-medium tracking-[-0.025em] sm:text-4xl">
+          {profile.name}
         </h1>
-        <p className="mt-3 max-w-2xl text-[15px] font-medium leading-relaxed text-muted-foreground sm:mt-4">
+        <p className="mt-4 max-w-2xl text-[15px] font-medium leading-relaxed text-muted-foreground">
           {profile.tagline}
         </p>
-        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 text-sm font-semibold sm:mt-7 sm:gap-x-5">
+        <div className="mt-7 flex flex-wrap items-center gap-3">
           <a
             href={`mailto:${profile.email}`}
-            className="break-all underline-offset-4 hover:underline"
+            className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition-opacity duration-150 hover:opacity-90 active:scale-[0.98]"
           >
-            {profile.email}
+            <Mail size={15} strokeWidth={1.5} />
+            Email me
           </a>
-          <CopyEmailButton email={profile.email} />
           <a
-            href={profile.github}
+            href={`${basePath}${profile.resume}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+            className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border bg-surface px-4 text-sm font-medium text-foreground transition-colors duration-150 hover:border-orange-500/45 hover:bg-muted/70 active:scale-[0.98]"
           >
-            github.com/{profile.githubHandle}
+            Resume PDF
+            <ArrowUpRight size={15} strokeWidth={1.5} className="text-muted-foreground" />
           </a>
+          <CopyEmailButton email={profile.email} />
         </div>
       </section>
       <Projects href="/projects" link="View all" count={4} />
       <Stack />
       <About />
       <Experience />
-      <Graph />
+      <FounderFocus />
     </>
   );
 }
